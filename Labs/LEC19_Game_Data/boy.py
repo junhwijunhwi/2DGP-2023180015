@@ -84,6 +84,14 @@ class Boy:
             auto_transitions=False,
         )
 
+    def __getstate__(self):
+        return {'x': self.x, 'y': self.y, 'face_dir': self.face_dir, 'ball_count': self.ball_count}
+
+    def __setstate__(self, state):
+        # 이미지, 폰트, 상태 머신을 다시 초기화한다.
+        self.__init__()
+        self.x, self.y = state['x'], state['y']
+        self.face_dir, self.ball_count = state['face_dir'], state['ball_count']
 
     def on_enter_IDLE(self):
         self.states['IDLE'].enter(self)

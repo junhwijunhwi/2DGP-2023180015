@@ -16,6 +16,12 @@ class Ball:
         self.y = y if y is not None else random.randint(100, get_canvas_height() - 100)
         self.radius = 10.5
 
+    def __getstate__(self):
+        return self.x, self.y
+
+    def __setstate__(self, state):
+        self.__init__(*state)
+
     def update(self):
         pass  # 바닥에 놓여 있는 공은 움직이지 않는다.
 
